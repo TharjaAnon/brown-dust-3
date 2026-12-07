@@ -1,8 +1,9 @@
-// bd3-move-lab-5.4 (bd3-v2 logic): precache only the latest build once (not a second copy of the same HTML).
+// bd3-move-lab-5.6 (bd3-v2 logic): precache the latest build (index) once.
+// Each older named version (5.3, 5.4) is precached from its own versioned file.
 // Older SW used cache.addAll on index.html + Brown_Dust_3_Move_Lab_5.3.html
 // (the same file twice). addAll is all-or-nothing, so a failed install left
 // the game online-only on iPhone Safari.
-const CACHE_NAME = 'bd3-move-lab-5.4';
+const CACHE_NAME = 'bd3-move-lab-5.6';
 
 const PRECACHE_SMALL = [
   './manifest.webmanifest',
@@ -14,6 +15,11 @@ const PRECACHE_SMALL = [
 const INDEX_ALIASES = [
   './',
   './index.html',
+  './Brown_Dust_3_Move_Lab_5.6.html'
+];
+
+// Older named versions: precached from their own files (offline shows the real older build).
+const OLD_VERSION_FILES = [
   './Brown_Dust_3_Move_Lab_5.4.html',
   './Brown_Dust_3_Move_Lab_5.3.html'
 ];
@@ -29,6 +35,13 @@ self.addEventListener('install', (event) => {
         const res = await fetch(url, { cache: 'reload' });
         if (res.ok) await cache.put(url, res);
       } catch (_) { /* keep installing even if an icon fails */ }
+    }));
+
+    await Promise.all(OLD_VERSION_FILES.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (res.ok) await cache.put(url, res);
+      } catch (_) { /* keep installing even if an old version fails */ }
     }));
 
     try {
