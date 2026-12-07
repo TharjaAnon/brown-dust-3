@@ -1,8 +1,8 @@
-// bd3-v2: precache only the latest build once (not a second copy of the same HTML).
+// bd3-move-lab-5.4 (bd3-v2 logic): precache only the latest build once (not a second copy of the same HTML).
 // Older SW used cache.addAll on index.html + Brown_Dust_3_Move_Lab_5.3.html
 // (the same file twice). addAll is all-or-nothing, so a failed install left
 // the game online-only on iPhone Safari.
-const CACHE_NAME = 'bd3-v2';
+const CACHE_NAME = 'bd3-move-lab-5.4';
 
 const PRECACHE_SMALL = [
   './manifest.webmanifest',
@@ -14,6 +14,7 @@ const PRECACHE_SMALL = [
 const INDEX_ALIASES = [
   './',
   './index.html',
+  './Brown_Dust_3_Move_Lab_5.4.html',
   './Brown_Dust_3_Move_Lab_5.3.html'
 ];
 
@@ -74,9 +75,11 @@ async function networkFirst(request) {
     }
     throw new Error('bad-network-response');
   } catch (_) {
-    return (await caches.match(request, { ignoreSearch: true }))
-      || (await caches.match('./index.html'))
-      || (await caches.match('./'));
+    const hit = await caches.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    return (await caches.match('./index.html'))
+      || (await caches.match('./'))
+      || Response.error();
   }
 }
 
