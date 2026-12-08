@@ -1,9 +1,9 @@
-// bd3-move-lab-5.7 (bd3-v2 logic): precache the latest build (index) once.
-// Each older named version (5.3, 5.4, 5.6) is precached from its own versioned file.
+// bd3-move-lab-5.9 (bd3-v2 logic): precache the latest build (index) once.
+// Each older named version (5.3, 5.4, 5.6, 5.7, 5.8) is precached from its own versioned file.
 // Older SW used cache.addAll on index.html + Brown_Dust_3_Move_Lab_5.3.html
 // (the same file twice). addAll is all-or-nothing, so a failed install left
 // the game online-only on iPhone Safari.
-const CACHE_NAME = 'bd3-move-lab-5.7';
+const CACHE_NAME = 'bd3-move-lab-5.9';
 
 const PRECACHE_SMALL = [
   './manifest.webmanifest',
@@ -15,11 +15,13 @@ const PRECACHE_SMALL = [
 const INDEX_ALIASES = [
   './',
   './index.html',
-  './Brown_Dust_3_Move_Lab_5.7.html'
+  './Brown_Dust_3_Move_Lab_5.9.html'
 ];
 
 // Older named versions: precached from their own files (offline shows the real older build).
 const OLD_VERSION_FILES = [
+  './Brown_Dust_3_Move_Lab_5.8.html',
+  './Brown_Dust_3_Move_Lab_5.7.html',
   './Brown_Dust_3_Move_Lab_5.6.html',
   './Brown_Dust_3_Move_Lab_5.4.html',
   './Brown_Dust_3_Move_Lab_5.3.html'
